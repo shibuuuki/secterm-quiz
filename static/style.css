@@ -67,6 +67,11 @@ a {
   font-size: 0.9rem;
 }
 
+.btn.secondary {
+  background: #fff;
+  color: #1a5fb4;
+}
+
 .btn.danger {
   border-color: #c01c28;
   background: #fff;
@@ -125,4 +130,55 @@ th {
 
 .required {
   color: #c01c28;
+}
+
+/* 시작 화면 분류 선택 */
+.start-form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.start-form select {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* 문제 화면 */
+.progress {
+  color: #888;
+  font-weight: bold;
+}
+
+.category {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #eef2f8;
+  color: #1a5fb4;
+  font-size: 0.9rem;
+}
+
+.meaning {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.choice {
+  display: block;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.choice input {
+  margin-right: 8px;
 }

@@ -1,6 +1,19 @@
 {% extends "base.html" %}
 {% block content %}
   <h1>보안 용어 학습 퀴즈</h1>
-  <p>용어 {{ count }}개 준비됨</p>
-  <p><a class="btn" href="{{ url_for('term_list') }}">용어 관리</a></p>
+  <p class="muted">용어 {{ count }}개 준비됨</p>
+
+  <form method="post" action="{{ url_for('quiz_start') }}" class="start-form">
+    <label>분류 선택
+      <select name="category">
+        <option value="{{ all_category }}">{{ all_category }}</option>
+        {% for c in categories %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="btn">퀴즈 시작</button>
+  </form>
+
+  <p><a class="btn secondary" href="{{ url_for('term_list') }}">용어 관리</a></p>
 {% endblock %}

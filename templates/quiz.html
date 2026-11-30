@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}퀴즈 - 보안 용어 학습 퀴즈{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('index') }}">← 처음으로</a></p>
+  <p class="progress">{{ number }} / {{ total }}</p>
+  <p class="category">{{ term.category }}</p>
+  <p class="meaning">{{ term.meaning }}</p>
+
+  <form method="post" action="{{ url_for('quiz') }}" class="choices">
+    {% for choice in choices %}
+      <label class="choice">
+        <input type="radio" name="choice" value="{{ choice.id }}">
+        {{ choice.term }}
+      </label>
+    {% endfor %}
+    <button type="submit" class="btn">제출</button>
+  </form>
+{% endblock %}
