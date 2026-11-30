@@ -325,6 +325,23 @@ def test_wrong_retry_max_ten(client, db_path):
     assert {q["term_id"] for q in data["questions"]} <= set(ids)
 
 
+# 점검 후 추가: 오류 안내는 error 종류로, 저장 알림은 success 종류로 나온다
+def test_flash_categories(client, db_path):
+    res = client.post("/terms/new", data=new_term_form(meaning=""), follow_redirects=True)
+    assert '<p class="flash error">용어, 분류, 뜻은 꼭 입력해 주세요</p>' in res.get_data(as_text=True)
+
+    res = client.post("/terms/new", data=new_term_form(), follow_redirects=True)
+    assert '<p class="flash success">저장했습니다</p>' in res.get_data(as_text=True)
+
+    new_id = term_id(db_path, "테스트 용어")
+    res = client.post(f"/terms/{new_id}/delete", follow_redirects=True)
+    assert '<p class="flash success">삭제했습니다</p>' in res.get_data(as_text=True)
+
+    client.post("/quiz/start", data={"category": "전체"})
+    res = client.post("/quiz", data={"q": "0"}, follow_redirects=True)
+    assert '<p class="flash error">보기를 하나 골라 주세요</p>' in res.get_data(as_text=True)
+
+
 # 7. SQL은 ? 파라미터 바인딩, <script>를 넣어도 화면에서 실행되지 않음
 def test_script_is_escaped(client, db_path):
     payload = "<script>alert(1)</script>"

@@ -12,17 +12,20 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>용어</th><th>영문</th><th>분류</th><th>뜻</th><th>틀린 횟수</th><th>푼 횟수</th></tr>
+          <tr>
+            <th>용어</th><th class="col-english">영문</th><th class="nowrap">분류</th><th>뜻</th>
+            <th class="nowrap">틀린 횟수</th><th class="nowrap">푼 횟수</th>
+          </tr>
         </thead>
         <tbody>
           {% for row in rows %}
             <tr>
               <td>{{ row.term }}</td>
-              <td>{{ row.english }}</td>
-              <td>{{ row.category }}</td>
+              <td class="col-english">{{ row.english }}</td>
+              <td class="nowrap">{{ row.category }}</td>
               <td>{{ row.meaning }}</td>
-              <td class="text-wrong">{{ row.wrong_count }}</td>
-              <td>{{ row.solved_count }}</td>
+              <td class="nowrap text-wrong">{{ row.wrong_count }}</td>
+              <td class="nowrap">{{ row.solved_count }}</td>
             </tr>
           {% endfor %}
         </tbody>

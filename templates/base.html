@@ -8,9 +8,10 @@
 </head>
 <body>
   <main class="container">
-    {% with messages = get_flashed_messages() %}
-      {% for message in messages %}
-        <p class="flash">{{ message }}</p>
+    {# 알림 종류(success, error)에 따라 상자 색을 다르게 보여 준다 #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash {{ category }}">{{ message }}</p>
       {% endfor %}
     {% endwith %}
     {% block content %}{% endblock %}

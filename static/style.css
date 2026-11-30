@@ -41,12 +41,24 @@ a {
   color: #888;
 }
 
-/* 알림 */
+/* 알림: 성공은 초록, 오류는 빨강 */
 .flash {
-  background: #eef6ee;
-  border: 1px solid #b7dbb7;
+  background: #f7f7f7;
+  border: 1px solid #ddd;
   border-radius: 6px;
   padding: 10px 12px;
+}
+
+.flash.success {
+  background: #eef6ee;
+  border-color: #b7dbb7;
+  color: #1e7a4f;
+}
+
+.flash.error {
+  background: #fdecec;
+  border-color: #f1b5b5;
+  color: #c01c28;
 }
 
 /* 버튼 */
@@ -244,4 +256,15 @@ ul.choices {
   padding: 12px;
   border-radius: 8px;
   background: #f7f7f7;
+}
+
+/* 좁은 화면(600px 이하): 오답 노트의 영문 열을 숨기고 짧은 칸은 줄바꿈하지 않는다 */
+@media (max-width: 600px) {
+  .col-english {
+    display: none;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
 }

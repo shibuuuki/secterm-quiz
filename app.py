@@ -125,7 +125,7 @@ def create_app(test_config=None):
                 "SELECT id, category FROM terms WHERE category = ?", (category,)
             ).fetchall()
         if not rows:
-            flash("출제할 용어가 없습니다")
+            flash("출제할 용어가 없습니다", "error")
             return redirect(url_for("index"))
 
         picked = random.sample(rows, min(MAX_QUESTIONS, len(rows)))
@@ -144,7 +144,7 @@ def create_app(test_config=None):
         conn = db.get_db()
         rows = conn.execute(WRONG_TERMS_SQL, (MAX_QUESTIONS,)).fetchall()
         if not rows:
-            flash("아직 틀린 용어가 없습니다")
+            flash("아직 틀린 용어가 없습니다", "error")
             return redirect(url_for("wrong_note"))
         start_quiz(conn, WRONG_CATEGORY, rows)
         return redirect(url_for("quiz"))
@@ -166,7 +166,7 @@ def create_app(test_config=None):
                 return redirect(url_for("quiz"))
             chosen = request.form.get("choice", "")
             if not chosen.isdigit() or int(chosen) not in question["choices"]:
-                flash("보기를 하나 골라 주세요")
+                flash("보기를 하나 골라 주세요", "error")
                 return redirect(url_for("quiz"))
             chosen_id = int(chosen)
             data["answers"].append(
@@ -189,7 +189,7 @@ def create_app(test_config=None):
         if term is None:
             # 풀던 중에 문제 용어가 삭제된 경우
             session.pop("quiz", None)
-            flash("문제를 불러올 수 없습니다. 퀴즈를 다시 시작해 주세요")
+            flash("문제를 불러올 수 없습니다. 퀴즈를 다시 시작해 주세요", "error")
             return redirect(url_for("index"))
 
         choices = []
@@ -316,9 +316,9 @@ def create_app(test_config=None):
                     (form["term"], form["english"], form["category"], form["meaning"], form["explanation"]),
                 )
                 conn.commit()
-                flash("저장했습니다")
+                flash("저장했습니다", "success")
                 return redirect(url_for("term_list"))
-            flash("용어, 분류, 뜻은 꼭 입력해 주세요")
+            flash("용어, 분류, 뜻은 꼭 입력해 주세요", "error")
         return render_template("term_form.html", form=form, categories=CATEGORIES, title="새 용어 등록")
 
     @app.route("/terms/<int:term_id>/edit", methods=["GET", "POST"])
@@ -338,9 +338,9 @@ def create_app(test_config=None):
                     (form["term"], form["english"], form["category"], form["meaning"], form["explanation"], term_id),
                 )
                 conn.commit()
-                flash("저장했습니다")
+                flash("저장했습니다", "success")
                 return redirect(url_for("term_list"))
-            flash("용어, 분류, 뜻은 꼭 입력해 주세요")
+            flash("용어, 분류, 뜻은 꼭 입력해 주세요", "error")
         return render_template("term_form.html", form=form, categories=CATEGORIES, title="용어 수정")
 
     @app.route("/terms/<int:term_id>/delete", methods=["POST"])
@@ -349,7 +349,7 @@ def create_app(test_config=None):
         conn = db.get_db()
         conn.execute("DELETE FROM terms WHERE id = ?", (term_id,))
         conn.commit()
-        flash("삭제했습니다")
+        flash("삭제했습니다", "success")
         return redirect(url_for("term_list"))
 
     return app
