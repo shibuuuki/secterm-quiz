@@ -6,13 +6,51 @@
   <p class="category">{{ term.category }}</p>
   <p class="meaning">{{ term.meaning }}</p>
 
-  <form method="post" action="{{ url_for('quiz') }}" class="choices">
-    {% for choice in choices %}
-      <label class="choice">
-        <input type="radio" name="choice" value="{{ choice.id }}">
-        {{ choice.term }}
-      </label>
-    {% endfor %}
-    <button type="submit" class="btn">제출</button>
-  </form>
+  {% if answer %}
+    {# 채점 뒤: 고른 보기는 빨강, 정답 보기는 초록 #}
+    <ul class="choices">
+      {% for choice in choices %}
+        {% if choice.id == answer.term_id %}
+          <li class="choice correct">{{ choice.term }}</li>
+        {% elif choice.id == answer.chosen_term_id %}
+          <li class="choice chosen">{{ choice.term }}</li>
+        {% else %}
+          <li class="choice">{{ choice.term }}</li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+
+    {% if answer.is_correct %}
+      <p class="verdict correct">정답</p>
+    {% else %}
+      <p class="verdict wrong">오답</p>
+    {% endif %}
+    <div class="explain">
+      <p><strong>정답:</strong> {{ term.term }}{% if term.english %} ({{ term.english }}){% endif %}</p>
+      {% if term.explanation %}
+        <p><strong>해설:</strong> {{ term.explanation }}</p>
+      {% endif %}
+    </div>
+
+    {% if number < total %}
+      <form method="post" action="{{ url_for('quiz_next') }}">
+        <input type="hidden" name="q" value="{{ q }}">
+        <button type="submit" class="btn">다음 문제</button>
+      </form>
+    {% else %}
+      {# 결과 화면(/result)은 다음 단계에서 만든다 #}
+      <a class="btn" href="/result">결과 보기</a>
+    {% endif %}
+  {% else %}
+    <form method="post" action="{{ url_for('quiz') }}" class="choices">
+      <input type="hidden" name="q" value="{{ q }}">
+      {% for choice in choices %}
+        <label class="choice">
+          <input type="radio" name="choice" value="{{ choice.id }}">
+          {{ choice.term }}
+        </label>
+      {% endfor %}
+      <button type="submit" class="btn">제출</button>
+    </form>
+  {% endif %}
 {% endblock %}

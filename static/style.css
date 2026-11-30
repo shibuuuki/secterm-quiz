@@ -182,3 +182,42 @@ th {
 .choice input {
   margin-right: 8px;
 }
+
+/* 채점 뒤 보기 표시: 고른 보기 빨강, 정답 보기 초록 */
+ul.choices {
+  padding: 0;
+  list-style: none;
+}
+
+.choice.chosen {
+  border-color: #c01c28;
+  background: #fdecec;
+  color: #c01c28;
+}
+
+.choice.correct {
+  border-color: #26a269;
+  background: #e9f7ef;
+  color: #1e7a4f;
+  font-weight: bold;
+}
+
+.verdict {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.verdict.correct {
+  color: #26a269;
+}
+
+.verdict.wrong {
+  color: #c01c28;
+}
+
+.explain {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7f7f7;
+}

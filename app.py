@@ -103,20 +103,47 @@ def create_app(test_config=None):
                 {"term_id": t["id"], "choices": make_choices(conn, t)} for t in picked
             ],
             "current": 0,
+            # 각 답: 문제 용어 id, 고른 용어 id, 정답 여부 (결과 화면에서 사용)
+            "answers": [],
         }
         return redirect(url_for("quiz"))
 
     @app.route("/quiz", methods=["GET", "POST"])
     def quiz():
-        # 문제 화면 (채점은 다음 단계에서 만든다)
+        # 문제 화면. 제출하면 채점하고 같은 화면에 해설을 보여 준다
         data = session.get("quiz")
-        if not data:
+        if not data or "answers" not in data:
             return redirect(url_for("index"))
 
-        question = data["questions"][data["current"]]
+        current = data["current"]
+        question = data["questions"][current]
+        answered = len(data["answers"]) > current
+
+        if request.method == "POST":
+            # 다른 문제의 화면에서 보낸 제출이거나 이미 답한 문제면 기록하지 않는다
+            if request.form.get("q") != str(current) or answered:
+                return redirect(url_for("quiz"))
+            chosen = request.form.get("choice", "")
+            if not chosen.isdigit() or int(chosen) not in question["choices"]:
+                flash("보기를 하나 골라 주세요")
+                return redirect(url_for("quiz"))
+            chosen_id = int(chosen)
+            data["answers"].append(
+                {
+                    "term_id": question["term_id"],
+                    "chosen_term_id": chosen_id,
+                    "is_correct": chosen_id == question["term_id"],
+                }
+            )
+            # 중첩된 값을 바꿨으므로 세션에 다시 넣어 저장되게 한다
+            session["quiz"] = data
+            # 새로고침해도 다시 제출되지 않도록 GET으로 돌려보낸다
+            return redirect(url_for("quiz"))
+
         conn = db.get_db()
         term = conn.execute(
-            "SELECT id, category, meaning FROM terms WHERE id = ?", (question["term_id"],)
+            "SELECT id, term, english, category, meaning, explanation FROM terms WHERE id = ?",
+            (question["term_id"],),
         ).fetchone()
         if term is None:
             # 풀던 중에 문제 용어가 삭제된 경우
@@ -132,11 +159,29 @@ def create_app(test_config=None):
 
         return render_template(
             "quiz.html",
-            number=data["current"] + 1,
+            q=current,
+            number=current + 1,
             total=len(data["questions"]),
             term=term,
             choices=choices,
+            answer=data["answers"][current] if answered else None,
         )
+
+    @app.route("/quiz/next", methods=["POST"])
+    def quiz_next():
+        # 답한 문제에서만 다음 문제로 넘어간다 (두 번 눌러도 한 문제만 넘어감)
+        data = session.get("quiz")
+        if not data or "answers" not in data:
+            return redirect(url_for("index"))
+        current = data["current"]
+        if (
+            request.form.get("q") == str(current)
+            and len(data["answers"]) > current
+            and current + 1 < len(data["questions"])
+        ):
+            data["current"] = current + 1
+            session["quiz"] = data
+        return redirect(url_for("quiz"))
 
     @app.route("/terms")
     def term_list():
