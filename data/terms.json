@@ -1,0 +1,177 @@
+[
+  {
+    "term": "기밀성",
+    "english": "Confidentiality",
+    "category": "기본 개념",
+    "meaning": "허가된 사람만 정보를 볼 수 있도록 보호하는 성질",
+    "explanation": "정보보안의 3요소(CIA) 중 C. 암호화와 접근 통제가 대표적인 수단이다."
+  },
+  {
+    "term": "무결성",
+    "english": "Integrity",
+    "category": "기본 개념",
+    "meaning": "정보가 허가 없이 바뀌거나 훼손되지 않았음을 보장하는 성질",
+    "explanation": "CIA 중 I. 해시 값 비교나 전자서명으로 위·변조 여부를 확인한다."
+  },
+  {
+    "term": "가용성",
+    "english": "Availability",
+    "category": "기본 개념",
+    "meaning": "허가된 사용자가 필요할 때 정보와 시스템을 쓸 수 있도록 하는 성질",
+    "explanation": "CIA 중 A. DDoS 공격은 가용성을 직접 노린다. 이중화·백업이 대표적인 대책이다."
+  },
+  {
+    "term": "인증",
+    "english": "Authentication",
+    "category": "기본 개념",
+    "meaning": "사용자가 자신이 주장하는 그 사람이 맞는지 확인하는 과정",
+    "explanation": "'누구냐?'를 확인하는 단계. 비밀번호·OTP·지문 등으로 확인한다. 인가와 헷갈리지 않게 순서를 기억하자: 인증 → 인가."
+  },
+  {
+    "term": "인가",
+    "english": "Authorization",
+    "category": "기본 개념",
+    "meaning": "인증된 사용자에게 어떤 자원에 무엇을 할 수 있는지 권한을 주는 과정",
+    "explanation": "'무엇을 해도 되느냐?'를 정하는 단계. 인증이 먼저, 인가가 나중이다."
+  },
+  {
+    "term": "최소 권한 원칙",
+    "english": "Principle of Least Privilege",
+    "category": "기본 개념",
+    "meaning": "사용자나 프로그램에 업무에 꼭 필요한 최소한의 권한만 주는 원칙",
+    "explanation": "계정이 탈취되더라도 피해 범위를 줄일 수 있다. 관리자 권한을 일상 업무에 쓰지 않는 것이 예다."
+  },
+  {
+    "term": "다중 요소 인증",
+    "english": "Multi-Factor Authentication (MFA)",
+    "category": "기본 개념",
+    "meaning": "아는 것·가진 것·몸의 특징 중 서로 다른 두 가지 이상으로 사용자를 확인하는 방식",
+    "explanation": "비밀번호(아는 것)+휴대폰 OTP(가진 것)처럼 종류가 달라야 한다. 비밀번호 두 개는 MFA가 아니다."
+  },
+  {
+    "term": "피싱",
+    "english": "Phishing",
+    "category": "공격 기법",
+    "meaning": "믿을 만한 기관이나 사람으로 위장한 메일·문자로 링크 클릭이나 정보 입력을 유도하는 공격",
+    "explanation": "보낸 사람 주소와 링크 주소를 확인하는 습관이 기본 대책이다. 문자로 오면 스미싱이라고도 한다."
+  },
+  {
+    "term": "랜섬웨어",
+    "english": "Ransomware",
+    "category": "공격 기법",
+    "meaning": "파일을 암호화해 쓸 수 없게 만든 뒤 풀어 주는 대가로 돈을 요구하는 악성코드",
+    "explanation": "Ransom(몸값)+Software. 오프라인 백업이 가장 확실한 대비책이다."
+  },
+  {
+    "term": "SQL 인젝션",
+    "english": "SQL Injection",
+    "category": "공격 기법",
+    "meaning": "입력창에 SQL 문을 끼워 넣어 데이터베이스를 조회·변경하게 만드는 공격",
+    "explanation": "사용자 입력을 SQL 문자열에 그대로 이어 붙일 때 생긴다. 파라미터 바인딩(?)으로 막는다."
+  },
+  {
+    "term": "크로스 사이트 스크립팅",
+    "english": "Cross-Site Scripting (XSS)",
+    "category": "공격 기법",
+    "meaning": "웹 페이지에 악성 스크립트를 심어 다른 사용자의 브라우저에서 실행되게 하는 공격",
+    "explanation": "입력값을 화면에 출력할 때 <, > 같은 문자를 이스케이프하면 막을 수 있다."
+  },
+  {
+    "term": "분산 서비스 거부 공격",
+    "english": "Distributed Denial of Service (DDoS)",
+    "category": "공격 기법",
+    "meaning": "여러 대의 감염된 기기가 한꺼번에 트래픽을 보내 서비스를 마비시키는 공격",
+    "explanation": "가용성을 노린다. 공격에 동원된 감염 기기 무리를 봇넷(botnet)이라 한다."
+  },
+  {
+    "term": "무차별 대입 공격",
+    "english": "Brute Force Attack",
+    "category": "공격 기법",
+    "meaning": "가능한 비밀번호 조합을 하나씩 모두 넣어 보며 알아내는 공격",
+    "explanation": "로그인 실패 횟수 제한, 긴 비밀번호, MFA로 대응한다."
+  },
+  {
+    "term": "사회공학",
+    "english": "Social Engineering",
+    "category": "공격 기법",
+    "meaning": "기술이 아니라 사람의 심리와 신뢰를 이용해 정보나 접근 권한을 얻어 내는 공격",
+    "explanation": "전화로 관리자를 사칭해 비밀번호를 묻는 것이 예다. 피싱도 사회공학의 한 종류다."
+  },
+  {
+    "term": "중간자 공격",
+    "english": "Man-in-the-Middle (MITM)",
+    "category": "공격 기법",
+    "meaning": "통신하는 두 사람 사이에 몰래 끼어들어 내용을 엿보거나 바꾸는 공격",
+    "explanation": "공용 와이파이에서 특히 주의. 암호화된 통신(HTTPS)과 인증서 확인으로 막는다."
+  },
+  {
+    "term": "대칭키 암호",
+    "english": "Symmetric-key Cryptography",
+    "category": "암호",
+    "meaning": "암호화할 때와 복호화할 때 같은 키를 쓰는 암호 방식",
+    "explanation": "대표 예는 AES. 빠르지만 상대에게 키를 안전하게 전달하는 문제가 있다."
+  },
+  {
+    "term": "공개키 암호",
+    "english": "Public-key Cryptography",
+    "category": "암호",
+    "meaning": "공개키와 개인키 한 쌍을 써서, 공개키로 암호화한 것은 개인키로만 풀 수 있는 암호 방식",
+    "explanation": "비대칭키 암호라고도 한다. 대표 예는 RSA. 키 전달 문제를 해결한다."
+  },
+  {
+    "term": "해시 함수",
+    "english": "Hash Function",
+    "category": "암호",
+    "meaning": "어떤 길이의 입력이든 고정된 길이의 값으로 바꾸며, 결과에서 원래 입력을 되돌려 알 수 없는 함수",
+    "explanation": "대표 예는 SHA-256. 입력이 조금만 바뀌어도 결과가 크게 달라져 무결성 확인에 쓴다."
+  },
+  {
+    "term": "전자서명",
+    "english": "Digital Signature",
+    "category": "암호",
+    "meaning": "보내는 사람이 자신의 개인키로 서명하고, 받는 사람이 공개키로 검증해 작성자와 위·변조 여부를 확인하는 기술",
+    "explanation": "개인키로 서명, 공개키로 검증. 암호화(공개키로 잠금)와 방향이 반대인 점을 기억하자."
+  },
+  {
+    "term": "솔트",
+    "english": "Salt",
+    "category": "암호",
+    "meaning": "비밀번호를 해시하기 전에 덧붙이는 임의의 값으로, 같은 비밀번호도 서로 다른 해시 값이 되게 하는 것",
+    "explanation": "미리 계산된 해시 표(레인보우 테이블)를 이용한 공격을 막는다."
+  },
+  {
+    "term": "AIS 스푸핑",
+    "english": "AIS Spoofing",
+    "category": "해사 보안",
+    "meaning": "가짜 AIS 신호를 보내 존재하지 않는 선박이나 거짓 위치·정보가 화면에 나타나게 하는 공격",
+    "explanation": "AIS 메시지에는 발신자 인증 기능이 없어 위조가 가능하다. 레이더 등 다른 장비와 교차 확인해야 한다."
+  },
+  {
+    "term": "GNSS 재밍",
+    "english": "GNSS Jamming",
+    "category": "해사 보안",
+    "meaning": "강한 전파를 쏘아 위성항법(GPS 등) 신호를 방해해 위치를 받지 못하게 하는 공격",
+    "explanation": "재밍은 '방해'라서 수신이 끊기고, 스푸핑은 '속임'이라서 틀린 위치가 정상처럼 보인다."
+  },
+  {
+    "term": "GNSS 스푸핑",
+    "english": "GNSS Spoofing",
+    "category": "해사 보안",
+    "meaning": "가짜 위성 신호를 보내 수신기가 틀린 위치나 시간을 정상인 것처럼 계산하게 만드는 공격",
+    "explanation": "재밍보다 알아차리기 어렵다. 레이더·육안 위치와 비교하는 기본 항해 습관이 중요하다."
+  },
+  {
+    "term": "망분리",
+    "english": "Network Segregation (Air Gap)",
+    "category": "해사 보안",
+    "meaning": "중요한 제어 시스템을 외부 인터넷이나 업무용 네트워크와 분리해 연결되지 않게 하는 보안 방법",
+    "explanation": "선박에서는 항해·기관 제어망(OT)과 승무원·업무망(IT)을 분리한다. USB 같은 이동식 저장매체가 우회 경로가 될 수 있다."
+  },
+  {
+    "term": "IMO 결의서 MSC.428(98)",
+    "english": "IMO Resolution MSC.428(98)",
+    "category": "해사 보안",
+    "meaning": "선박 안전관리체제(SMS)에 사이버 위험 관리를 포함하도록 요구한 국제해사기구(IMO)의 결의",
+    "explanation": "2021년 1월 1일 이후 첫 회사 적합서류(DOC) 연차 심사까지 반영하도록 했다."
+  }
+]
