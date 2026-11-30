@@ -1,0 +1,128 @@
+/* 기본: 흰 배경의 깔끔한 화면 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #222;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-top: 28px;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 4px;
+}
+
+h2 small {
+  color: #888;
+  font-weight: normal;
+}
+
+a {
+  color: #1a5fb4;
+}
+
+.muted {
+  color: #888;
+}
+
+/* 알림 */
+.flash {
+  background: #eef6ee;
+  border: 1px solid #b7dbb7;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+/* 버튼 */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #1a5fb4;
+  border-radius: 6px;
+  background: #1a5fb4;
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.small {
+  padding: 4px 10px;
+  font-size: 0.9rem;
+}
+
+.btn.danger {
+  border-color: #c01c28;
+  background: #fff;
+  color: #c01c28;
+}
+
+/* 표: 좁은 화면에서는 가로로 스크롤 */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #f7f7f7;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.actions form {
+  display: inline;
+}
+
+/* 입력 폼 */
+.term-form label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+
+.term-form input,
+.term-form select,
+.term-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: normal;
+}
+
+.required {
+  color: #c01c28;
+}

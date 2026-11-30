@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}용어 관리 - 보안 용어 학습 퀴즈{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('index') }}">← 처음으로</a></p>
+  <h1>용어 관리</h1>
+  <p><a class="btn" href="{{ url_for('term_new') }}">새 용어 등록</a></p>
+
+  {% for category, rows in groups.items() %}
+    <h2>{{ category }} <small>({{ rows|length }}개)</small></h2>
+    {% if rows %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>용어</th><th>영문</th><th>분류</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td>{{ row.term }}</td>
+                <td>{{ row.english }}</td>
+                <td>{{ row.category }}</td>
+                <td class="actions">
+                  <a class="btn small" href="{{ url_for('term_edit', term_id=row.id) }}">수정</a>
+                  <form method="post" action="{{ url_for('term_delete', term_id=row.id) }}"
+                        onsubmit="return confirm('정말 삭제할까요?');">
+                    <button type="submit" class="btn small danger">삭제</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">등록된 용어가 없습니다.</p>
+    {% endif %}
+  {% endfor %}
+{% endblock %}

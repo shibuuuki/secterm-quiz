@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - 보안 용어 학습 퀴즈{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('term_list') }}">← 용어 목록</a></p>
+  <h1>{{ title }}</h1>
+
+  <form method="post" class="term-form">
+    <label>용어 <span class="required">*</span>
+      <input type="text" name="term" value="{{ form.term }}">
+    </label>
+    <label>영문
+      <input type="text" name="english" value="{{ form.english }}">
+    </label>
+    <label>분류 <span class="required">*</span>
+      <select name="category">
+        <option value="">-- 분류 선택 --</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {% if form.category == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>뜻 <span class="required">*</span>
+      <textarea name="meaning" rows="3">{{ form.meaning }}</textarea>
+    </label>
+    <label>해설
+      <textarea name="explanation" rows="4">{{ form.explanation }}</textarea>
+    </label>
+    <button type="submit" class="btn">저장</button>
+  </form>
+{% endblock %}
