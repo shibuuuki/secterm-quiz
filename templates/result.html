@@ -29,10 +29,18 @@
   {% endif %}
 
   <div class="buttons">
-    <form method="post" action="{{ url_for('quiz_start') }}">
-      <input type="hidden" name="category" value="{{ category }}">
-      <button type="submit" class="btn">다시 풀기</button>
-    </form>
+    {% if is_wrong_retry %}
+      {# 오답만 다시 풀기 회차는 오답 노트 기준으로 다시 출제한다 #}
+      <form method="post" action="{{ url_for('wrong_retry') }}">
+        <button type="submit" class="btn">다시 풀기</button>
+      </form>
+    {% else %}
+      <form method="post" action="{{ url_for('quiz_start') }}">
+        <input type="hidden" name="category" value="{{ category }}">
+        <button type="submit" class="btn">다시 풀기</button>
+      </form>
+    {% endif %}
+    <a class="btn secondary" href="{{ url_for('wrong_note') }}">오답 노트</a>
     <a class="btn secondary" href="{{ url_for('index') }}">처음으로</a>
   </div>
 {% endblock %}

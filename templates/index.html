@@ -15,5 +15,8 @@
     <button type="submit" class="btn">퀴즈 시작</button>
   </form>
 
-  <p><a class="btn secondary" href="{{ url_for('term_list') }}">용어 관리</a></p>
+  <div class="buttons">
+    <a class="btn secondary" href="{{ url_for('term_list') }}">용어 관리</a>
+    <a class="btn secondary" href="{{ url_for('wrong_note') }}">오답 노트</a>
+  </div>
 {% endblock %}

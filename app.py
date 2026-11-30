@@ -11,9 +11,28 @@ CATEGORIES = ["기본 개념", "공격 기법", "암호", "해사 보안"]
 # 퀴즈 분류 선택에서 "전체"를 뜻하는 값
 ALL_CATEGORY = "전체"
 
+# 오답만 다시 풀기 회차를 기록할 때 쓰는 분류 이름
+WRONG_CATEGORY = "오답 노트"
+
 # 한 회차 최대 문제 수, 보기 수
 MAX_QUESTIONS = 10
 CHOICE_COUNT = 4
+
+# 지금까지 한 번이라도 틀린 용어를 틀린 횟수가 많은 순으로 가져오는 SQL
+WRONG_TERMS_SQL = """
+SELECT t.id, t.term, t.english, t.category, t.meaning,
+       SUM(CASE WHEN a.is_correct = 0 THEN 1 ELSE 0 END) AS wrong_count,
+       COUNT(*) AS solved_count
+FROM answers a
+JOIN terms t ON t.id = a.term_id
+GROUP BY t.id
+HAVING wrong_count > 0
+ORDER BY wrong_count DESC, t.id
+LIMIT ?
+"""
+
+# SQLite에서 LIMIT -1은 개수 제한 없음
+NO_LIMIT = -1
 
 
 def make_choices(conn, term):
@@ -36,6 +55,19 @@ def make_choices(conn, term):
     choices = [term["id"]] + wrong
     random.shuffle(choices)
     return choices
+
+
+def start_quiz(conn, category, terms):
+    """출제할 용어 목록으로 문제와 보기를 만들어 세션에 저장한다."""
+    session["quiz"] = {
+        "category": category,
+        "questions": [
+            {"term_id": t["id"], "choices": make_choices(conn, t)} for t in terms
+        ],
+        "current": 0,
+        # 각 답: 문제 용어 id, 고른 용어 id, 정답 여부 (결과 화면에서 사용)
+        "answers": [],
+    }
 
 
 def read_term_form():
@@ -97,15 +129,24 @@ def create_app(test_config=None):
             return redirect(url_for("index"))
 
         picked = random.sample(rows, min(MAX_QUESTIONS, len(rows)))
-        session["quiz"] = {
-            "category": category,
-            "questions": [
-                {"term_id": t["id"], "choices": make_choices(conn, t)} for t in picked
-            ],
-            "current": 0,
-            # 각 답: 문제 용어 id, 고른 용어 id, 정답 여부 (결과 화면에서 사용)
-            "answers": [],
-        }
+        start_quiz(conn, category, picked)
+        return redirect(url_for("quiz"))
+
+    @app.route("/wrong")
+    def wrong_note():
+        # 오답 노트: 틀린 용어를 틀린 횟수가 많은 순으로 보여 준다
+        rows = db.get_db().execute(WRONG_TERMS_SQL, (NO_LIMIT,)).fetchall()
+        return render_template("wrong.html", rows=rows)
+
+    @app.route("/wrong/retry", methods=["POST"])
+    def wrong_retry():
+        # 오답 노트의 용어(많이 틀린 순 최대 10개)로만 퀴즈를 시작한다
+        conn = db.get_db()
+        rows = conn.execute(WRONG_TERMS_SQL, (MAX_QUESTIONS,)).fetchall()
+        if not rows:
+            flash("아직 틀린 용어가 없습니다")
+            return redirect(url_for("wrong_note"))
+        start_quiz(conn, WRONG_CATEGORY, rows)
         return redirect(url_for("quiz"))
 
     @app.route("/quiz", methods=["GET", "POST"])
@@ -247,6 +288,7 @@ def create_app(test_config=None):
             correct=correct,
             wrong=wrong,
             category=data["category"],
+            is_wrong_retry=data["category"] == WRONG_CATEGORY,
         )
 
     @app.route("/terms")
