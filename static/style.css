@@ -215,6 +215,30 @@ ul.choices {
   color: #c01c28;
 }
 
+/* 결과 화면 */
+.score {
+  margin: 8px 0;
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: #1a5fb4;
+}
+
+.text-wrong {
+  color: #c01c28;
+}
+
+.text-correct {
+  color: #1e7a4f;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
 .explain {
   margin-bottom: 16px;
   padding: 12px;

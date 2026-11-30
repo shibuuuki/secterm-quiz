@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}결과 - 보안 용어 학습 퀴즈{% endblock %}
+{% block content %}
+  <h1>결과</h1>
+  <p class="category">{{ category }}</p>
+  <p class="score">{{ score }}점</p>
+  <p>{{ total }}문제 중 {{ correct }}개 맞힘</p>
+
+  <h2>틀린 문제</h2>
+  {% if wrong %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>뜻</th><th>내가 고른 용어</th><th>정답 용어</th></tr>
+        </thead>
+        <tbody>
+          {% for w in wrong %}
+            <tr>
+              <td>{{ w.meaning }}</td>
+              <td class="text-wrong">{{ w.chosen }}</td>
+              <td class="text-correct">{{ w.answer }}{% if w.english %} ({{ w.english }}){% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">틀린 문제가 없습니다</p>
+  {% endif %}
+
+  <div class="buttons">
+    <form method="post" action="{{ url_for('quiz_start') }}">
+      <input type="hidden" name="category" value="{{ category }}">
+      <button type="submit" class="btn">다시 풀기</button>
+    </form>
+    <a class="btn secondary" href="{{ url_for('index') }}">처음으로</a>
+  </div>
+{% endblock %}

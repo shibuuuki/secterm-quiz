@@ -183,6 +183,72 @@ def create_app(test_config=None):
             session["quiz"] = data
         return redirect(url_for("quiz"))
 
+    @app.route("/result")
+    def result():
+        # 결과 화면: 점수, 맞힌 개수, 이번 회차 오답 목록
+        data = session.get("quiz")
+        if not data or "answers" not in data:
+            return redirect(url_for("index"))
+        answers = data["answers"]
+        total = len(data["questions"])
+        if len(answers) < total:
+            # 아직 다 풀지 않았으면 문제 화면으로 돌려보낸다
+            return redirect(url_for("quiz"))
+
+        correct = sum(1 for a in answers if a["is_correct"])
+        # 100점 만점 정수 반올림 (0.5는 올림)
+        score = (correct * 200 + total) // (total * 2)
+
+        conn = db.get_db()
+        if "attempt_id" not in data:
+            # 처음 볼 때만 기록을 저장한다 (새로고침해도 다시 저장하지 않음)
+            cur = conn.execute(
+                "INSERT INTO attempts (category, total, correct) VALUES (?, ?, ?)",
+                (data["category"], total, correct),
+            )
+            attempt_id = cur.lastrowid
+            conn.executemany(
+                "INSERT INTO answers (attempt_id, term_id, chosen_term_id, is_correct)"
+                " VALUES (?, ?, ?, ?)",
+                [
+                    (attempt_id, a["term_id"], a["chosen_term_id"], 1 if a["is_correct"] else 0)
+                    for a in answers
+                ],
+            )
+            conn.commit()
+            data["attempt_id"] = attempt_id
+            session["quiz"] = data
+
+        def find_term(term_id):
+            return conn.execute(
+                "SELECT term, english, meaning FROM terms WHERE id = ?", (term_id,)
+            ).fetchone()
+
+        # 이번 회차에 틀린 문제 목록 (풀던 뒤에 삭제된 용어는 표시만 바꾼다)
+        wrong = []
+        for a in answers:
+            if a["is_correct"]:
+                continue
+            answer_term = find_term(a["term_id"])
+            chosen_term = find_term(a["chosen_term_id"])
+            wrong.append(
+                {
+                    "meaning": answer_term["meaning"] if answer_term else "(삭제된 용어)",
+                    "chosen": chosen_term["term"] if chosen_term else "(삭제된 용어)",
+                    "answer": answer_term["term"] if answer_term else "(삭제된 용어)",
+                    "english": answer_term["english"] if answer_term else "",
+                }
+            )
+
+        return render_template(
+            "result.html",
+            score=score,
+            total=total,
+            correct=correct,
+            wrong=wrong,
+            category=data["category"],
+        )
+
     @app.route("/terms")
     def term_list():
         # 용어 목록: 분류별로 묶어서 보여 준다

@@ -38,8 +38,7 @@
         <button type="submit" class="btn">다음 문제</button>
       </form>
     {% else %}
-      {# 결과 화면(/result)은 다음 단계에서 만든다 #}
-      <a class="btn" href="/result">결과 보기</a>
+      <a class="btn" href="{{ url_for('result') }}">결과 보기</a>
     {% endif %}
   {% else %}
     <form method="post" action="{{ url_for('quiz') }}" class="choices">
