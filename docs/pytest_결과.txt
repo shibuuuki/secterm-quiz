@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\oms20\secterm-quiz\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\oms20\secterm-quiz
+collecting ... collected 24 items
+
+tests/test_app.py::test_seed_terms_once PASSED                           [  4%]
+tests/test_app.py::test_term_create_edit_delete PASSED                   [  8%]
+tests/test_app.py::test_term_required_fields[term] PASSED                [ 12%]
+tests/test_app.py::test_term_required_fields[category] PASSED            [ 16%]
+tests/test_app.py::test_term_required_fields[meaning] PASSED             [ 20%]
+tests/test_app.py::test_term_optional_fields PASSED                      [ 25%]
+tests/test_app.py::test_quiz_all_categories PASSED                       [ 29%]
+tests/test_app.py::test_quiz_by_category[\uae30\ubcf8 \uac1c\ub150] PASSED [ 33%]
+tests/test_app.py::test_quiz_by_category[\uacf5\uaca9 \uae30\ubc95] PASSED [ 37%]
+tests/test_app.py::test_quiz_by_category[\uc554\ud638] PASSED            [ 41%]
+tests/test_app.py::test_quiz_by_category[\ud574\uc0ac \ubcf4\uc548] PASSED [ 45%]
+tests/test_app.py::test_quiz_fills_choices_from_other_categories PASSED  [ 50%]
+tests/test_app.py::test_answer_correct PASSED                            [ 54%]
+tests/test_app.py::test_answer_wrong_shows_answer_and_explanation PASSED [ 58%]
+tests/test_app.py::test_answer_without_choice PASSED                     [ 62%]
+tests/test_app.py::test_answer_not_recorded_twice PASSED                 [ 66%]
+tests/test_app.py::test_result_score_and_saved_once PASSED               [ 70%]
+tests/test_app.py::test_result_all_correct PASSED                        [ 75%]
+tests/test_app.py::test_wrong_note_order PASSED                          [ 79%]
+tests/test_app.py::test_wrong_retry_max_ten PASSED                       [ 83%]
+tests/test_app.py::test_flash_categories PASSED                          [ 87%]
+tests/test_app.py::test_script_is_escaped PASSED                         [ 91%]
+tests/test_app.py::test_sql_injection_is_stored_as_text PASSED           [ 95%]
+tests/test_app.py::test_sql_uses_parameter_binding PASSED                [100%]
+
+============================= 24 passed in 0.99s ==============================
